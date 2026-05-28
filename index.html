@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Portfolio — Virtual Trading Simulation ₹1,00,000</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      PORTFOL.IO
+    </div>
+    <div class="header-meta">
+      <span class="badge live">● VIRTUAL</span>
+      <span class="badge">NSE Simulator</span>
+      <span>Jan–Feb 2024</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">Virtual Trading<br/><span>Simulation Report</span></h1>
+    <p class="hero-subtitle">Mock Portfolio · ₹1,00,000 Initial Capital · 6 Trades · NSE India</p>
+  </section>
+
+  <!-- EXPORT BAR -->
+  <div class="export-bar" style="margin-bottom:32px;">
+    <button class="btn btn-secondary" id="btn-print">⎙ Print Report</button>
+    <button class="btn btn-primary" id="btn-export">↓ Export CSV</button>
+  </div>
+
+  <!-- STATS GRID -->
+  <div class="stats-grid">
+    <div class="stat-card gold">
+      <div class="stat-label">Initial Capital</div>
+      <div class="stat-value gold" id="stat-portfolio">—</div>
+      <div class="stat-sub">Virtual funds allocated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Invested</div>
+      <div class="stat-value white" id="stat-invested">—</div>
+      <div class="stat-sub">Across 6 positions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Net Profit / Loss</div>
+      <div class="stat-value green" id="stat-pnl">—</div>
+      <div class="stat-sub">Realised P&amp;L</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Return</div>
+      <div class="stat-value green" id="stat-return">—</div>
+      <div class="stat-sub"><span id="stat-win">—</span> · <span id="stat-accuracy">—</span></div>
+    </div>
+  </div>
+
+  <!-- TRADE TABLE -->
+  <div class="section-title">Trade Log</div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Stock</th>
+          <th>Qty</th>
+          <th>Buy Price</th>
+          <th>Sell Price</th>
+          <th>Invested</th>
+          <th>P&amp;L</th>
+          <th>Return</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="trades-tbody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">PORTFOLIO TOTAL</td>
+          <td id="foot-invested">—</td>
+          <td id="foot-pnl">—</td>
+          <td id="foot-pct">—</td>
+          <td>—</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="charts-row">
+    <!-- Bar chart -->
+    <div class="chart-card">
+      <div class="chart-card-title">P&amp;L Per Trade</div>
+      <div class="bar-chart" id="bar-chart"></div>
+    </div>
+
+    <!-- Donut -->
+    <div class="chart-card">
+      <div class="chart-card-title">Capital Allocation</div>
+      <div class="donut-wrap">
+        <div id="donut-svg"></div>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY REPORT -->
+  <div class="section-title">Summary Report</div>
+  <div class="report-card">
+    <div class="report-grid">
+
+      <!-- Left: Portfolio Overview -->
+      <div class="report-section">
+        <h3>Portfolio Overview</h3>
+        <div class="report-line">
+          <span class="report-line-key">Initial Capital</span>
+          <span class="report-line-val gold" id="rpt-initial">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Total Deployed</span>
+          <span class="report-line-val" id="rpt-invested">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Total Revenue</span>
+          <span class="report-line-val" id="rpt-revenue">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Net P&amp;L</span>
+          <span class="report-line-val green" id="rpt-net-pnl">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Total Return %</span>
+          <span class="report-line-val green" id="rpt-return">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Simulator</span>
+          <span class="report-line-val">Moneybhai / NSE</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Period</span>
+          <span class="report-line-val">Jan 08 – Feb 16, 2024</span>
+        </div>
+      </div>
+
+      <!-- Right: Trade Analytics -->
+      <div class="report-section">
+        <h3>Trade Analytics</h3>
+        <div class="report-line">
+          <span class="report-line-key">Total Trades</span>
+          <span class="report-line-val" id="rpt-trades">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Winning Trades</span>
+          <span class="report-line-val green" id="rpt-winners">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Losing Trades</span>
+          <span class="report-line-val red" id="rpt-losers">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Win Rate</span>
+          <span class="report-line-val gold" id="rpt-accuracy">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Best Trade</span>
+          <span class="report-line-val green" id="rpt-best">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Worst Trade</span>
+          <span class="report-line-val red" id="rpt-worst">—</span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Avg Win / Avg Loss</span>
+          <span class="report-line-val">
+            <span class="pnl-positive" id="rpt-avg-win">—</span> /
+            <span class="pnl-negative" id="rpt-avg-loss">—</span>
+          </span>
+        </div>
+        <div class="report-line">
+          <span class="report-line-key">Risk/Reward Ratio</span>
+          <span class="report-line-val gold" id="rpt-rr">—</span>
+        </div>
+      </div>
+
+      <!-- Full-width insights -->
+      <div class="report-section" style="grid-column:1/-1; margin-top:8px;">
+        <h3>Key Insights &amp; Learnings</h3>
+        <ul class="insight-list">
+          <li class="insight-item">
+            <div class="insight-icon green">↑</div>
+            <span><strong>TATAMOTORS</strong> delivered the highest absolute return of ₹1,887.00 (+13.15%) driven by strong EV momentum and robust quarterly results. Automobile sector was the standout performer.</span>
+          </li>
+          <li class="insight-item">
+            <div class="insight-icon green">↑</div>
+            <span><strong>HDFCBANK</strong> and <strong>RELIANCE</strong> were steady performers, gaining ₹1,225.00 and ₹622.50 respectively, showcasing the stability of blue-chip large-cap stocks.</span>
+          </li>
+          <li class="insight-item">
+            <div class="insight-icon red">↓</div>
+            <span><strong>INFY</strong> posted the worst loss of ₹630.60 (−3.47%) amid weak guidance and global IT spending concerns — highlighting sector-specific risk in tech stocks.</span>
+          </li>
+          <li class="insight-item">
+            <div class="insight-icon gold">⚡</div>
+            <span>The portfolio achieved a <strong>67% win rate</strong> (4 profitable vs 2 losing trades) with an overall net profit, demonstrating the importance of diversification across sectors.</span>
+          </li>
+          <li class="insight-item">
+            <div class="insight-icon blue">i</div>
+            <span>Concentration risk was managed by limiting each position to 15–22% of the total portfolio. Pharma and IT sectors underperformed while Automobile and Banking outperformed during this period.</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ── TICKER TAPE ── -->
+<div class="ticker-tape">
+  <div class="ticker-inner" id="ticker-inner"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
